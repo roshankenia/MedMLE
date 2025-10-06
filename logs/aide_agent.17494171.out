@@ -1,0 +1,46 @@
+Starting AIDE agent for competition: aerial-cactus-identification
+Job ID: 17494171
+Node: compute-g-17-161
+GPU: 0
+Time limit: 24 hours
+Started at: Sat Oct  4 08:25:30 PM EDT 2025
+Starting grading server...
+Waiting for grading server to be ready...
+Waiting for server... (1/30)
+Waiting for server... (2/30)
+Waiting for server... (3/30)
+Waiting for server... (4/30)
+Waiting for server... (5/30)
+Grading server is ready on port 5001!
+Loading required modules...
+Modules loaded successfully
+Running MLE-bench locally...
+Competition: aerial-cactus-identification
+Data path: /home/rok687/rajpurkarlab/datasets/mle-bench/data/mle-bench/data/aerial-cactus-identification
+Agent directory: /home/rok687/rajpurkarlab/home/rok687/mle-bench/agents/aide
+Time limit: 86400 seconds
+
+Reusing existing run directory: ./runs/20251004_200247_aerial-cactus-identification
+Run directory: ./runs/20251004_200247_aerial-cactus-identification
+Starting agent...
+Quadro RTX 8000
+GPUs Available:  [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+Creating local instructions file...
+Starting agent with data directory: /home/rok687/rajpurkarlab/datasets/mle-bench/data/mle-bench/data/aerial-cactus-identification
+[2025-10-04 20:26:09,668] INFO: Starting run "exp"
+[2025-10-04 20:26:09,899] INFO: Extracting: /n/data1/hms/dbmi/rajpurkar/lab/home/rok687/mle-bench/agents/aide/workspaces/exp/input/aerial-cactus-identification.zip
+[2025-10-04 20:26:10,096] INFO: Extracting: /n/data1/hms/dbmi/rajpurkar/lab/home/rok687/mle-bench/agents/aide/workspaces/exp/input/aerial-cactus-identification/test.zip
+[2025-10-04 20:26:24,589] INFO: Special handling (child is dir) enabled for: /n/data1/hms/dbmi/rajpurkar/lab/home/rok687/mle-bench/agents/aide/workspaces/exp/input/aerial-cactus-identification/test.zip
+[2025-10-04 20:26:38,682] INFO: Extracting: /n/data1/hms/dbmi/rajpurkar/lab/home/rok687/mle-bench/agents/aide/workspaces/exp/input/aerial-cactus-identification/train.zip
+[2025-10-04 20:27:42,614] INFO: Special handling (child is dir) enabled for: /n/data1/hms/dbmi/rajpurkar/lab/home/rok687/mle-bench/agents/aide/workspaces/exp/input/aerial-cactus-identification/train.zip
+[2025-10-04 20:28:57,417] INFO: Extracting: /n/data1/hms/dbmi/rajpurkar/lab/home/rok687/mle-bench/agents/aide/workspaces/exp/input/prepared/public/test.zip
+[2025-10-04 20:29:09,647] INFO: Extracting: /n/data1/hms/dbmi/rajpurkar/lab/home/rok687/mle-bench/agents/aide/workspaces/exp/input/prepared/public/train.zip
+[2025-10-04 20:30:28,160] INFO: [search policy] drafting new node (not enough drafts)
+[2025-10-04 20:30:28,161] INFO: Agent is generating code, parent node type: <class 'NoneType'>
+[2025-10-04 20:30:28,161] INFO: Using Azure OpenAI with endpoint: https://azure-ai.hms.edu
+
+Warning: No submission.csv found in ./runs/20251004_200247_aerial-cactus-identification/submission
+
+Run completed. Results saved in: ./runs/20251004_200247_aerial-cactus-identification
+Stopping grading server...
+Job completed at: Sat Oct  4 08:31:59 PM EDT 2025

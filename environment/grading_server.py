@@ -8,13 +8,18 @@ from mlebench.registry import registry
 
 app = Flask(__name__)
 
-PRIVATE_DATA_DIR = "/private/data"
+PRIVATE_DATA_DIR = os.getenv("PRIVATE_DATA_DIR", "/private/data")
 COMPETITION_ID = os.getenv("COMPETITION_ID")  # This is populated for us at container runtime
 
 
-def run_validation(submission: Path) -> str:
+def run_validation(submission: Path, competition_id: str = None) -> str:
+    # Use competition_id from argument if provided, otherwise fall back to env variable
+    comp_id = competition_id or COMPETITION_ID
+    if not comp_id:
+        raise ValueError("COMPETITION_ID must be provided either via environment variable or request parameter")
+
     new_registry = registry.set_data_dir(Path(PRIVATE_DATA_DIR))
-    competition = new_registry.get_competition(COMPETITION_ID)
+    competition = new_registry.get_competition(comp_id)
     is_valid, message = validate_submission(submission, competition)
     return message
 
@@ -25,8 +30,11 @@ def validate():
     submission_path = Path("/tmp/submission_to_validate.csv")
     submission_file.save(submission_path)
 
+    # Get competition_id from form data if provided
+    competition_id = request.form.get("competition_id")
+
     try:
-        result = run_validation(submission_path)
+        result = run_validation(submission_path, competition_id)
     except Exception as e:
         # Server error
         return jsonify({"error": "An unexpected error occurred.", "details": str(e)}), 500
@@ -40,4 +48,5 @@ def health():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    port = int(os.getenv("FLASK_PORT", 5000))
+    app.run(host="0.0.0.0", port=port)

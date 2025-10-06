@@ -13,6 +13,7 @@ runs/*/metadata.json
 !runs/**/grading_report_*.json
 
 cache/
+preprocessed_data/
 # MLE-bench [END]
 
 # Byte-compiled / optimized / DLL files

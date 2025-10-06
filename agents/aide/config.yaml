@@ -21,12 +21,14 @@ aide:
   <<: *defaults
   kwargs:
     <<: *kwargs_common
-    agent.code.model: gpt-4o-2024-08-06
-    agent.feedback.model: gpt-4o-2024-08-06
+    agent.code.model: gpt-4o-1120
+    agent.feedback.model: gpt-4o-1120
     agent.steps: *step_count
   env_vars:
     <<: *env_vars
-    OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    AZURE_OPENAI_ENDPOINT: https://azure-ai.hms.edu
+    AZURE_OPENAI_API_KEY: 59352b8b5029493a861f26c74ef46cfe
+    AZURE_OPENAI_API_VERSION: "2024-10-21"
 
 aide/dev:
   <<: *defaults

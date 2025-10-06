@@ -1,0 +1,87 @@
+data_dir: !!python/object/apply:pathlib.PosixPath
+- /
+- 'n'
+- data1
+- hms
+- dbmi
+- rajpurkar
+- lab
+- home
+- rok687
+- mle-bench
+- preprocessed_data
+- aerial-cactus-identification
+- prepared
+desc_file: !!python/object/apply:pathlib.PosixPath
+- /
+- 'n'
+- data1
+- hms
+- dbmi
+- rajpurkar
+- lab
+- home
+- rok687
+- mle-bench
+- agents
+- aide
+- full_instructions.txt
+goal: null
+eval: null
+log_dir: !!python/object/apply:pathlib.PosixPath
+- /
+- 'n'
+- data1
+- hms
+- dbmi
+- rajpurkar
+- lab
+- home
+- rok687
+- mle-bench
+- agents
+- aide
+- runs
+- 20251004_213409_aerial-cactus-identification
+- logs
+log_level: INFO
+workspace_dir: !!python/object/apply:pathlib.PosixPath
+- /
+- 'n'
+- data1
+- hms
+- dbmi
+- rajpurkar
+- lab
+- home
+- rok687
+- mle-bench
+- agents
+- aide
+- workspaces
+- aerial-cactus-identification
+preprocess_data: false
+copy_data: false
+exp_name: aerial-cactus-identification
+exec:
+  timeout: 3600
+  agent_file_name: runfile.py
+  format_tb_ipython: false
+agent:
+  steps: 20
+  time_limit: 86400
+  k_fold_validation: 5
+  expose_prediction: false
+  data_preview: true
+  convert_system_to_user: false
+  obfuscate: false
+  code:
+    model: gpt-4o-1120
+    temp: 0.5
+  feedback:
+    model: gpt-4o-1120
+    temp: 0.5
+  search:
+    max_debug_depth: 3
+    debug_prob: 0.5
+    num_drafts: 5
